@@ -1,0 +1,44 @@
+PWA INSTALLABILITY AUDIT — https://squoosh.app/
+Mode: live | Origin: https://squoosh.app | Auditor v1.0.0
+
+SCORE: 80/100
+VERDICT: NOT INSTALLABLE
+Findings: 1 blocker, 0 warning, 2 info
+
+BLOCKERS (each one alone stops Chrome offering install)
+  - [service_worker_missing] No serviceWorker.register() call found in the page HTML or its same-origin scripts
+
+PAGE & MANIFEST
+  Page: https://squoosh.app/ (HTTP 200), fetched in 1382 ms
+  Secure context (HTTPS or localhost): yes
+  Manifest link: /manifest.json
+  Manifest: https://squoosh.app/manifest.json (HTTP 200), valid JSON: yes, Content-Type: application/json
+  name: Squoosh | short_name: Squoosh
+  display: standalone → effective: standalone
+  theme_color: #ff3385 | background_color: #fff
+  Icons declared: 2 | provides 192: yes | provides 512: yes | maskable: yes (1024px)
+  start_url: https://squoosh.app/?utm_medium=PWA&utm_source=launcher | scope: https://squoosh.app/ (defaulted) | in scope: yes | loads: HTTP 200
+
+ICONS (declared vs measured)
+  - https://squoosh.app/c/icon-large-cb438cac.png: declared 1024x1024, purpose any, measured 1024x1024 (IHDR), HTTP 200, 26322 bytes
+  - https://squoosh.app/c/icon-large-maskable-c2078ced.png: declared 1024x1024, purpose maskable, measured 1024x1024 (IHDR), HTTP 200, 34541 bytes
+
+SERVICE WORKER
+  Registration found: NO
+
+FINDINGS
+  [BLOCKER] No serviceWorker.register() found in the page or its scripts — count 1
+      https://squoosh.app/ — No serviceWorker.register() call found in the page HTML or its same-origin scripts
+      Fix: Register a service worker: navigator.serviceWorker.register('/sw.js').
+  [INFO] Manifest id missing (defaults to start_url; explicit id recommended) — count 1
+      https://squoosh.app/manifest.json — Manifest has no id member (Chrome defaults the identity to start_url)
+  [INFO] scope missing — defaulted from start_url — count 1
+      https://squoosh.app/manifest.json — No scope member — scope defaults to https://squoosh.app/ (derived from start_url)
+
+SCORE BREAKDOWN (start 100, per-finding deductions capped per class)
+  -20  No serviceWorker.register() found in the page or its scripts (1 × 20, cap 20)
+  -0  Manifest id missing (defaults to start_url; explicit id recommended) (1 × 0, cap 0)
+  -0  scope missing — defaulted from start_url (1 × 0, cap 0)
+  Total deducted: 20 → Score 80/100
+
+VERDICT: NOT INSTALLABLE (exit 1). 1 blocker(s) stop Chrome offering install — fix them in the order listed above.

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Good PWA Fixture</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1f6feb">
+  <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+  <h1>Good PWA Fixture</h1>
+  <p>A minimal installable PWA: honest icons, maskable icon, standalone display, service worker with a fetch handler.</p>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js");
+    }
+  </script>
+</body>
+</html>

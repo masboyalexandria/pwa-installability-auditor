@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Broken PWA Fixture</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1f6feb">
+  <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+  <h1>Broken PWA Fixture</h1>
+  <p>Planted defects are listed in EXPECTED.md. Chrome would refuse to offer install for this app.</p>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js");
+    }
+  </script>
+</body>
+</html>

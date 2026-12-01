@@ -1,0 +1,326 @@
+{
+  "tool": "pwa-installability-auditor",
+  "version": "1.0.0",
+  "generated_at": "2026-12-01T22:48:29.012Z",
+  "target": {
+    "input": "examples/fixture-pwa",
+    "mode": "local",
+    "origin": "https://example.test",
+    "page_url": "https://example.test/index.html"
+  },
+  "page": {
+    "url": "https://example.test/index.html",
+    "status": null,
+    "final_url": "/home/hatch/workspace/agensi-wave8/pwa-installability-auditor/examples/fixture-pwa/index.html",
+    "bytes": 604,
+    "fetch_ms": null,
+    "fetch_error": null,
+    "manifest_href": "manifest.webmanifest",
+    "theme_color_meta": "#1f6feb",
+    "apple_touch_icon": "icon-192.png"
+  },
+  "manifest": {
+    "url": "https://example.test/manifest.webmanifest",
+    "status": null,
+    "final_url": "/home/hatch/workspace/agensi-wave8/pwa-installability-auditor/examples/fixture-pwa/manifest.webmanifest",
+    "content_type": null,
+    "bytes": 417,
+    "fetch_ms": null,
+    "fetch_error": null,
+    "valid_json": true,
+    "parse_error": null,
+    "members": {
+      "name": "Broken PWA Fixture",
+      "short_name": "BrokenPWA",
+      "id": "/app/",
+      "start_url": "/app/",
+      "scope": "/other/",
+      "display": "browser",
+      "display_override": null,
+      "theme_color": "#1f6feb",
+      "background_color": "#ffffff",
+      "description": "A planted broken PWA: every defect is listed in EXPECTED.md.",
+      "prefer_related_applications": null,
+      "icon_count": 2,
+      "screenshot_count": 0,
+      "effective_display": "browser",
+      "provides_192": true,
+      "provides_512": false,
+      "maskable_present": false,
+      "maskable_best_px": null
+    }
+  },
+  "start_url_check": {
+    "raw": "/app/",
+    "resolved": "https://example.test/app/",
+    "scope": "https://example.test/other/",
+    "scope_defaulted": false,
+    "in_scope": false,
+    "status": null,
+    "final_url": "/home/hatch/workspace/agensi-wave8/pwa-installability-auditor/examples/fixture-pwa/app/index.html",
+    "fetch_ms": null,
+    "fetch_error": null
+  },
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "resolved_url": "https://example.test/icon-192.png",
+      "status": null,
+      "final_url": "/home/hatch/workspace/agensi-wave8/pwa-installability-auditor/examples/fixture-pwa/icon-192.png",
+      "bytes": 981,
+      "fetch_ms": null,
+      "fetch_error": null,
+      "declared_sizes": "192x192",
+      "type": "image/png",
+      "purpose": [
+        "any"
+      ],
+      "format": "png",
+      "actual_width": 192,
+      "actual_height": 192,
+      "dimensions_verified": true,
+      "fetched_ok": true
+    },
+    {
+      "src": "icon-512.png",
+      "resolved_url": "https://example.test/icon-512.png",
+      "status": null,
+      "final_url": "/home/hatch/workspace/agensi-wave8/pwa-installability-auditor/examples/fixture-pwa/icon-512.png",
+      "bytes": 976,
+      "fetch_ms": null,
+      "fetch_error": null,
+      "declared_sizes": "512x512",
+      "type": "image/png",
+      "purpose": [
+        "any"
+      ],
+      "format": "png",
+      "actual_width": 192,
+      "actual_height": 192,
+      "dimensions_verified": true,
+      "fetched_ok": true
+    }
+  ],
+  "service_worker": {
+    "registration_found": true,
+    "registration_source": "inline HTML",
+    "script_url": "https://example.test/sw.js",
+    "status": null,
+    "final_url": "/home/hatch/workspace/agensi-wave8/pwa-installability-auditor/examples/fixture-pwa/sw.js",
+    "bytes": 430,
+    "fetch_ms": null,
+    "fetch_error": null,
+    "fetch_handler": false,
+    "scripts_scanned": 0,
+    "imports_checked": []
+  },
+  "findings": [
+    {
+      "class": "screenshots_missing",
+      "severity": "info",
+      "subject": "https://example.test/manifest.webmanifest",
+      "message": "Manifest has no screenshots — Chrome's richer install UI cannot show app previews"
+    },
+    {
+      "class": "display_not_installable",
+      "severity": "blocker",
+      "subject": "https://example.test/manifest.webmanifest",
+      "message": "Effective display \"browser\" (from display) is not installable — Chrome needs standalone, minimal-ui, or fullscreen"
+    },
+    {
+      "class": "start_url_out_of_scope",
+      "severity": "blocker",
+      "subject": "https://example.test/app/",
+      "message": "start_url https://example.test/app/ is outside scope https://example.test/other/"
+    },
+    {
+      "class": "icon_size_mismatch",
+      "severity": "blocker",
+      "subject": "https://example.test/icon-512.png",
+      "message": "Icon icon-512.png declares 512x512 but its PNG IHDR says 192x192"
+    },
+    {
+      "class": "icons_missing_512",
+      "severity": "blocker",
+      "subject": "https://example.test/manifest.webmanifest",
+      "message": "No fetched icon actually provides 512×512 (measured from PNG IHDR where available)"
+    },
+    {
+      "class": "maskable_icon_missing",
+      "severity": "blocker",
+      "subject": "https://example.test/manifest.webmanifest",
+      "message": "No fetched icon declares purpose \"maskable\""
+    },
+    {
+      "class": "service_worker_no_fetch_handler",
+      "severity": "blocker",
+      "subject": "https://example.test/sw.js",
+      "message": "Service-worker script contains no fetch event handler (addEventListener('fetch', ...) or onfetch)"
+    }
+  ],
+  "blockers": [
+    {
+      "class": "display_not_installable",
+      "severity": "blocker",
+      "subject": "https://example.test/manifest.webmanifest",
+      "message": "Effective display \"browser\" (from display) is not installable — Chrome needs standalone, minimal-ui, or fullscreen"
+    },
+    {
+      "class": "start_url_out_of_scope",
+      "severity": "blocker",
+      "subject": "https://example.test/app/",
+      "message": "start_url https://example.test/app/ is outside scope https://example.test/other/"
+    },
+    {
+      "class": "icon_size_mismatch",
+      "severity": "blocker",
+      "subject": "https://example.test/icon-512.png",
+      "message": "Icon icon-512.png declares 512x512 but its PNG IHDR says 192x192"
+    },
+    {
+      "class": "icons_missing_512",
+      "severity": "blocker",
+      "subject": "https://example.test/manifest.webmanifest",
+      "message": "No fetched icon actually provides 512×512 (measured from PNG IHDR where available)"
+    },
+    {
+      "class": "maskable_icon_missing",
+      "severity": "blocker",
+      "subject": "https://example.test/manifest.webmanifest",
+      "message": "No fetched icon declares purpose \"maskable\""
+    },
+    {
+      "class": "service_worker_no_fetch_handler",
+      "severity": "blocker",
+      "subject": "https://example.test/sw.js",
+      "message": "Service-worker script contains no fetch event handler (addEventListener('fetch', ...) or onfetch)"
+    }
+  ],
+  "counts_by_class": {
+    "page_fetch_failed": 0,
+    "not_https": 0,
+    "manifest_link_missing": 0,
+    "manifest_fetch_failed": 0,
+    "manifest_invalid_json": 0,
+    "manifest_missing_name": 0,
+    "manifest_missing_start_url": 0,
+    "start_url_out_of_scope": 1,
+    "start_url_unreachable": 0,
+    "display_not_installable": 1,
+    "icons_missing_192": 0,
+    "icons_missing_512": 1,
+    "icon_fetch_failed": 0,
+    "icon_size_mismatch": 1,
+    "maskable_icon_missing": 1,
+    "service_worker_missing": 0,
+    "service_worker_unreachable": 0,
+    "service_worker_no_fetch_handler": 1,
+    "prefer_related_applications": 0,
+    "theme_color_missing": 0,
+    "background_color_missing": 0,
+    "meta_theme_color_missing": 0,
+    "apple_touch_icon_missing": 0,
+    "manifest_content_type": 0,
+    "icon_sizes_missing": 0,
+    "icon_not_square": 0,
+    "icon_invalid_image": 0,
+    "maskable_icon_small": 0,
+    "service_worker_url_unknown": 0,
+    "icon_dimensions_unverified": 0,
+    "manifest_id_missing": 0,
+    "manifest_description_missing": 0,
+    "screenshots_missing": 1,
+    "scope_defaulted": 0
+  },
+  "score": {
+    "value": 22,
+    "max": 100,
+    "total_deducted": 78,
+    "deductions": [
+      {
+        "class": "start_url_out_of_scope",
+        "label": "start_url is outside the manifest scope",
+        "count": 1,
+        "per_unit": 15,
+        "cap": 15,
+        "deducted": 15
+      },
+      {
+        "class": "display_not_installable",
+        "label": "display is not installable (needs standalone, minimal-ui, or fullscreen)",
+        "count": 1,
+        "per_unit": 15,
+        "cap": 15,
+        "deducted": 15
+      },
+      {
+        "class": "icons_missing_512",
+        "label": "No icon actually provides 512×512",
+        "count": 1,
+        "per_unit": 15,
+        "cap": 15,
+        "deducted": 15
+      },
+      {
+        "class": "icon_size_mismatch",
+        "label": "Icon's actual PNG size differs from its declared sizes",
+        "count": 1,
+        "per_unit": 8,
+        "cap": 24,
+        "deducted": 8
+      },
+      {
+        "class": "maskable_icon_missing",
+        "label": "No maskable icon (purpose includes \"maskable\")",
+        "count": 1,
+        "per_unit": 10,
+        "cap": 10,
+        "deducted": 10
+      },
+      {
+        "class": "service_worker_no_fetch_handler",
+        "label": "Service worker has no fetch event handler",
+        "count": 1,
+        "per_unit": 15,
+        "cap": 15,
+        "deducted": 15
+      },
+      {
+        "class": "screenshots_missing",
+        "label": "No screenshots (richer install UI unavailable)",
+        "count": 1,
+        "per_unit": 0,
+        "cap": 0,
+        "deducted": 0
+      }
+    ]
+  },
+  "summary": {
+    "score": 22,
+    "verdict": "NOT INSTALLABLE",
+    "blocker_findings": 6,
+    "warning_findings": 0,
+    "info_findings": 1,
+    "secure_context": true,
+    "page_status": null,
+    "manifest_found": true,
+    "manifest_valid_json": true,
+    "manifest_status": null,
+    "effective_display": "browser",
+    "start_url": "https://example.test/app/",
+    "start_url_in_scope": false,
+    "start_url_status": null,
+    "icon_count": 2,
+    "icons_fetched_ok": 2,
+    "icons_dimensions_verified": 2,
+    "provides_192": true,
+    "provides_512": false,
+    "maskable_present": false,
+    "service_worker_registered": true,
+    "service_worker_fetch_handler": false
+  },
+  "notes": [
+    "Local mode: origin assumed https://example.test (pass --origin to audit a specific production origin). A missing local file is reported as the equivalent of an HTTP 404."
+  ],
+  "exit_code": 1
+}

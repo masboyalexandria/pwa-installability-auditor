@@ -1,0 +1,49 @@
+PWA INSTALLABILITY AUDIT — https://airhorner.com/
+Mode: live | Origin: https://airhorner.com | Auditor v1.0.0
+
+SCORE: 100/100
+VERDICT: INSTALLABLE
+Findings: 0 blocker, 0 warning, 1 info
+
+BLOCKERS (each one alone stops Chrome offering install)
+  None.
+
+PAGE & MANIFEST
+  Page: https://airhorner.com/ (HTTP 200), fetched in 960 ms
+  Secure context (HTTPS or localhost): yes
+  Manifest link: manifest.json
+  Manifest: https://airhorner.com/manifest.json (HTTP 200), valid JSON: yes, Content-Type: application/json
+  name: The Air Horner | short_name: Airhorner
+  display: standalone → effective: standalone
+  theme_color: #2196F3 | background_color: #2196F3
+  Icons declared: 12 | provides 192: yes | provides 512: yes | maskable: yes (512px)
+  start_url: https://airhorner.com/?homescreen=1 | scope: https://airhorner.com/ | in scope: yes | loads: HTTP 200
+
+ICONS (declared vs measured)
+  - https://airhorner.com/images/touch/android-launchericon-48-48.png: declared 48x48, purpose any, measured 48x48 (IHDR), HTTP 200, 1637 bytes
+  - https://airhorner.com/images/touch/android-launchericon-72-72.png: declared 72x72, purpose any, measured 72x72 (IHDR), HTTP 200, 2612 bytes
+  - https://airhorner.com/images/touch/android-launchericon-96-96.png: declared 96x96, purpose any, measured 96x96 (IHDR), HTTP 200, 3421 bytes
+  - https://airhorner.com/images/touch/android-launchericon-144-144.png: declared 144x144, purpose any, measured 144x144 (IHDR), HTTP 200, 5193 bytes
+  - https://airhorner.com/images/touch/android-launchericon-192-192.png: declared 192x192, purpose any, measured 192x192 (IHDR), HTTP 200, 6936 bytes
+  - https://airhorner.com/images/touch/android-launchericon-512-512.png: declared 512x512, purpose any, measured 512x512 (IHDR), HTTP 200, 23848 bytes
+  - https://airhorner.com/images/touch/android-maskableicon-48-48.png: declared 48x48, purpose maskable, measured 48x48 (IHDR), HTTP 200, 1061 bytes
+  - https://airhorner.com/images/touch/android-maskableicon-72-72.png: declared 72x72, purpose maskable, measured 72x72 (IHDR), HTTP 200, 1675 bytes
+  - https://airhorner.com/images/touch/android-maskableicon-96-96.png: declared 96x96, purpose maskable, measured 96x96 (IHDR), HTTP 200, 2609 bytes
+  - https://airhorner.com/images/touch/android-maskableicon-144-144.png: declared 144x144, purpose maskable, measured 144x144 (IHDR), HTTP 200, 3937 bytes
+  - https://airhorner.com/images/touch/android-maskableicon-192-192.png: declared 192x192, purpose maskable, measured 192x192 (IHDR), HTTP 200, 5535 bytes
+  - https://airhorner.com/images/touch/android-maskableicon-512-512.png: declared 512x512, purpose maskable, measured 512x512 (IHDR), HTTP 200, 14100 bytes
+
+SERVICE WORKER
+  Registration found: yes (inline HTML)
+  Script: https://airhorner.com/sw.js (HTTP 200), 1505 bytes
+  Fetch handler: yes
+
+FINDINGS
+  [INFO] Manifest id missing (defaults to start_url; explicit id recommended) — count 1
+      https://airhorner.com/manifest.json — Manifest has no id member (Chrome defaults the identity to start_url)
+
+SCORE BREAKDOWN (start 100, per-finding deductions capped per class)
+  -0  Manifest id missing (defaults to start_url; explicit id recommended) (1 × 0, cap 0)
+  Total deducted: 0 → Score 100/100
+
+VERDICT: INSTALLABLE (exit 0). No Chrome installability blockers found — address warnings to polish the install experience.

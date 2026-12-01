@@ -1,0 +1,42 @@
+PWA INSTALLABILITY AUDIT — https://example.test/index.html
+Mode: local | Origin: https://example.test | Auditor v1.0.0
+
+SCORE: 100/100
+VERDICT: INSTALLABLE
+Findings: 0 blocker, 0 warning, 0 info
+
+BLOCKERS (each one alone stops Chrome offering install)
+  None.
+
+PAGE & MANIFEST
+  Page: /home/hatch/workspace/agensi-wave8/pwa-installability-auditor/examples/fixture-good/index.html
+  Secure context (HTTPS or localhost): yes
+  Manifest link: manifest.webmanifest
+  Manifest: https://example.test/manifest.webmanifest, valid JSON: yes
+  name: Good PWA Fixture | short_name: GoodPWA
+  display: standalone → effective: standalone
+  theme_color: #1f6feb | background_color: #ffffff
+  Icons declared: 3 | provides 192: yes | provides 512: yes | maskable: yes (512px)
+  start_url: https://example.test/ | scope: https://example.test/ | in scope: yes | loads: yes (local file)
+
+ICONS (declared vs measured)
+  - https://example.test/icon-192.png: declared 192x192, purpose any, measured 192x192 (IHDR), 981 bytes
+  - https://example.test/icon-512.png: declared 512x512, purpose any, measured 512x512 (IHDR), 2844 bytes
+  - https://example.test/icon-maskable-512.png: declared 512x512, purpose maskable, measured 512x512 (IHDR), 2844 bytes
+
+SERVICE WORKER
+  Registration found: yes (inline HTML)
+  Script: https://example.test/sw.js, 612 bytes
+  Fetch handler: yes
+
+FINDINGS
+  None. Clean audit.
+
+SCORE BREAKDOWN (start 100, per-finding deductions capped per class)
+  No deductions.
+  Total deducted: 0 → Score 100/100
+
+NOTES
+  - Local mode: origin assumed https://example.test (pass --origin to audit a specific production origin). A missing local file is reported as the equivalent of an HTTP 404.
+
+VERDICT: INSTALLABLE (exit 0). No Chrome installability blockers found — address warnings to polish the install experience.

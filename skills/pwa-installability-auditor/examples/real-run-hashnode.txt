@@ -1,0 +1,49 @@
+PWA INSTALLABILITY AUDIT — https://masboyalexandria.hashnode.dev/
+Mode: live | Origin: https://masboyalexandria.hashnode.dev | Auditor v1.0.0
+
+SCORE: 50/100
+VERDICT: NOT INSTALLABLE
+Findings: 2 blocker, 2 warning, 0 info
+
+BLOCKERS (each one alone stops Chrome offering install)
+  - [manifest_link_missing] Page HTML contains no <link rel="manifest"> — Chrome cannot discover a manifest
+  - [service_worker_missing] No serviceWorker.register() call found in the page HTML or its same-origin scripts
+
+PAGE & MANIFEST
+  Page: https://masboyalexandria.hashnode.dev/ (HTTP 200), fetched in 1634 ms
+  Secure context (HTTPS or localhost): yes
+  Manifest link: MISSING
+
+ICONS (declared vs measured)
+  None declared.
+
+SERVICE WORKER
+  Registration found: NO
+  Same-origin scripts scanned for registration: 5
+
+FINDINGS
+  [BLOCKER] No <link rel="manifest"> in the page HTML — count 1
+      https://masboyalexandria.hashnode.dev/ — Page HTML contains no <link rel="manifest"> — Chrome cannot discover a manifest
+      Fix: Add <link rel="manifest" href="/manifest.webmanifest"> to the page <head>.
+  [BLOCKER] No serviceWorker.register() found in the page or its scripts — count 1
+      https://masboyalexandria.hashnode.dev/ — No serviceWorker.register() call found in the page HTML or its same-origin scripts
+      Fix: Register a service worker: navigator.serviceWorker.register('/sw.js').
+  [WARNING] No <meta name="theme-color"> in the page HTML — count 1
+      https://masboyalexandria.hashnode.dev/ — Page has no <meta name="theme-color">
+      Fix: Add <meta name="theme-color" content="#..."> so browser chrome is themed before the manifest loads.
+  [WARNING] No apple-touch-icon link (iOS home-screen icon) — count 1
+      https://masboyalexandria.hashnode.dev/ — Page has no <link rel="apple-touch-icon">
+      Fix: Add <link rel="apple-touch-icon" href="/icon-192.png"> for iOS home-screen installs.
+
+SCORE BREAKDOWN (start 100, per-finding deductions capped per class)
+  -25  No <link rel="manifest"> in the page HTML (1 × 25, cap 25)
+  -20  No serviceWorker.register() found in the page or its scripts (1 × 20, cap 20)
+  -2  No <meta name="theme-color"> in the page HTML (1 × 2, cap 2)
+  -3  No apple-touch-icon link (iOS home-screen icon) (1 × 3, cap 3)
+  Total deducted: 50 → Score 50/100
+
+NOTES
+  - Manifest member checks (name, display, start_url, icons) were skipped because the page links no manifest.
+  - Service-worker registration search scanned the HTML plus the first 5 same-origin scripts (16 script tags present).
+
+VERDICT: NOT INSTALLABLE (exit 1). 2 blocker(s) stop Chrome offering install — fix them in the order listed above.

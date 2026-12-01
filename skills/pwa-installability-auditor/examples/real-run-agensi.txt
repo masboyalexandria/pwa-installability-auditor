@@ -1,0 +1,67 @@
+PWA INSTALLABILITY AUDIT — https://www.agensi.io/
+Mode: live | Origin: https://www.agensi.io | Auditor v1.0.0
+
+SCORE: 25/100
+VERDICT: NOT INSTALLABLE
+Findings: 5 blocker, 0 warning, 3 info
+
+BLOCKERS (each one alone stops Chrome offering install)
+  - [manifest_missing_start_url] Manifest has no start_url
+  - [icons_missing_192] No fetched icon actually provides 192×192 (measured from PNG IHDR where available)
+  - [icons_missing_512] No fetched icon actually provides 512×512 (measured from PNG IHDR where available)
+  - [maskable_icon_missing] No fetched icon declares purpose "maskable"
+  - [service_worker_missing] No serviceWorker.register() call found in the page HTML or its same-origin scripts
+
+PAGE & MANIFEST
+  Page: https://www.agensi.io/ (HTTP 200), fetched in 1740 ms
+  Secure context (HTTPS or localhost): yes
+  Manifest link: /site.webmanifest
+  Manifest: https://www.agensi.io/site.webmanifest (HTTP 200), valid JSON: yes, Content-Type: application/octet-stream
+  name: Agensi | short_name: Agensi
+  display: standalone → effective: standalone
+  theme_color: #0a0f1a | background_color: #0a0f1a
+  Icons declared: 2 | provides 192: NO | provides 512: NO | maskable: NO
+
+ICONS (declared vs measured)
+  - https://www.agensi.io/favicon-32x32.png: declared 32x32, purpose any, measured 32x32 (IHDR), HTTP 200, 827 bytes
+  - https://www.agensi.io/apple-touch-icon.png: declared 180x180, purpose any, measured 180x180 (IHDR), HTTP 200, 5643 bytes
+
+SERVICE WORKER
+  Registration found: NO
+  Same-origin scripts scanned for registration: 1
+
+FINDINGS
+  [BLOCKER] Manifest has no start_url — count 1
+      https://www.agensi.io/site.webmanifest — Manifest has no start_url
+      Fix: Add "start_url" pointing at the app entry page (e.g. "/" or "/app/").
+  [BLOCKER] No icon actually provides 192×192 — count 1
+      https://www.agensi.io/site.webmanifest — No fetched icon actually provides 192×192 (measured from PNG IHDR where available)
+      Fix: Ship a real 192×192 PNG icon and declare it in the manifest icons array.
+  [BLOCKER] No icon actually provides 512×512 — count 1
+      https://www.agensi.io/site.webmanifest — No fetched icon actually provides 512×512 (measured from PNG IHDR where available)
+      Fix: Ship a real 512×512 PNG icon (needed for the splash screen and install UI).
+  [BLOCKER] No maskable icon (purpose includes "maskable") — count 1
+      https://www.agensi.io/site.webmanifest — No fetched icon declares purpose "maskable"
+      Fix: Add a 512×512 icon with "purpose": "maskable" (keep artwork inside the safe zone) so Android adaptive icons do not letterbox it.
+  [BLOCKER] No serviceWorker.register() found in the page or its scripts — count 1
+      https://www.agensi.io/ — No serviceWorker.register() call found in the page HTML or its same-origin scripts
+      Fix: Register a service worker: navigator.serviceWorker.register('/sw.js').
+  [INFO] Manifest id missing (defaults to start_url; explicit id recommended) — count 1
+      https://www.agensi.io/site.webmanifest — Manifest has no id member (Chrome defaults the identity to start_url)
+  [INFO] Manifest description missing — count 1
+      https://www.agensi.io/site.webmanifest — Manifest has no description
+  [INFO] No screenshots (richer install UI unavailable) — count 1
+      https://www.agensi.io/site.webmanifest — Manifest has no screenshots — Chrome's richer install UI cannot show app previews
+
+SCORE BREAKDOWN (start 100, per-finding deductions capped per class)
+  -15  Manifest has no start_url (1 × 15, cap 15)
+  -15  No icon actually provides 192×192 (1 × 15, cap 15)
+  -15  No icon actually provides 512×512 (1 × 15, cap 15)
+  -10  No maskable icon (purpose includes "maskable") (1 × 10, cap 10)
+  -20  No serviceWorker.register() found in the page or its scripts (1 × 20, cap 20)
+  -0  Manifest id missing (defaults to start_url; explicit id recommended) (1 × 0, cap 0)
+  -0  Manifest description missing (1 × 0, cap 0)
+  -0  No screenshots (richer install UI unavailable) (1 × 0, cap 0)
+  Total deducted: 75 → Score 25/100
+
+VERDICT: NOT INSTALLABLE (exit 1). 5 blocker(s) stop Chrome offering install — fix them in the order listed above.

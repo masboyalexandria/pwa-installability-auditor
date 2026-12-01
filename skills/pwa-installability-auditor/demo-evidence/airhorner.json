@@ -1,0 +1,393 @@
+{
+  "tool": "pwa-installability-auditor",
+  "version": "1.0.0",
+  "generated_at": "2026-12-01T22:50:23.991Z",
+  "target": {
+    "input": "https://airhorner.com",
+    "mode": "live",
+    "origin": "https://airhorner.com",
+    "page_url": "https://airhorner.com/"
+  },
+  "page": {
+    "url": "https://airhorner.com/",
+    "status": 200,
+    "final_url": "https://airhorner.com/",
+    "bytes": 3586,
+    "fetch_ms": 960,
+    "fetch_error": null,
+    "manifest_href": "manifest.json",
+    "theme_color_meta": "#2196F3",
+    "apple_touch_icon": "/images/touch/android-launchericon-192-192.png"
+  },
+  "manifest": {
+    "url": "https://airhorner.com/manifest.json",
+    "status": 200,
+    "final_url": "https://airhorner.com/manifest.json",
+    "content_type": "application/json",
+    "bytes": 2218,
+    "fetch_ms": 411,
+    "fetch_error": null,
+    "valid_json": true,
+    "parse_error": null,
+    "members": {
+      "name": "The Air Horner",
+      "short_name": "Airhorner",
+      "id": null,
+      "start_url": "/?homescreen=1",
+      "scope": "/",
+      "display": "standalone",
+      "display_override": null,
+      "theme_color": "#2196F3",
+      "background_color": "#2196F3",
+      "description": "The world's best airhorner, and it's free",
+      "prefer_related_applications": null,
+      "icon_count": 12,
+      "screenshot_count": 2,
+      "effective_display": "standalone",
+      "provides_192": true,
+      "provides_512": true,
+      "maskable_present": true,
+      "maskable_best_px": 512
+    }
+  },
+  "start_url_check": {
+    "raw": "/?homescreen=1",
+    "resolved": "https://airhorner.com/?homescreen=1",
+    "scope": "https://airhorner.com/",
+    "scope_defaulted": false,
+    "in_scope": true,
+    "status": 200,
+    "final_url": "https://airhorner.com/?homescreen=1",
+    "fetch_ms": 490,
+    "fetch_error": null
+  },
+  "icons": [
+    {
+      "src": "/images/touch/android-launchericon-48-48.png",
+      "resolved_url": "https://airhorner.com/images/touch/android-launchericon-48-48.png",
+      "status": 200,
+      "final_url": "https://airhorner.com/images/touch/android-launchericon-48-48.png",
+      "bytes": 1637,
+      "fetch_ms": 600,
+      "fetch_error": null,
+      "declared_sizes": "48x48",
+      "type": "image/png",
+      "purpose": [
+        "any"
+      ],
+      "format": "png",
+      "actual_width": 48,
+      "actual_height": 48,
+      "dimensions_verified": true,
+      "fetched_ok": true
+    },
+    {
+      "src": "/images/touch/android-launchericon-72-72.png",
+      "resolved_url": "https://airhorner.com/images/touch/android-launchericon-72-72.png",
+      "status": 200,
+      "final_url": "https://airhorner.com/images/touch/android-launchericon-72-72.png",
+      "bytes": 2612,
+      "fetch_ms": 1258,
+      "fetch_error": null,
+      "declared_sizes": "72x72",
+      "type": "image/png",
+      "purpose": [
+        "any"
+      ],
+      "format": "png",
+      "actual_width": 72,
+      "actual_height": 72,
+      "dimensions_verified": true,
+      "fetched_ok": true
+    },
+    {
+      "src": "/images/touch/android-launchericon-96-96.png",
+      "resolved_url": "https://airhorner.com/images/touch/android-launchericon-96-96.png",
+      "status": 200,
+      "final_url": "https://airhorner.com/images/touch/android-launchericon-96-96.png",
+      "bytes": 3421,
+      "fetch_ms": 459,
+      "fetch_error": null,
+      "declared_sizes": "96x96",
+      "type": "image/png",
+      "purpose": [
+        "any"
+      ],
+      "format": "png",
+      "actual_width": 96,
+      "actual_height": 96,
+      "dimensions_verified": true,
+      "fetched_ok": true
+    },
+    {
+      "src": "/images/touch/android-launchericon-144-144.png",
+      "resolved_url": "https://airhorner.com/images/touch/android-launchericon-144-144.png",
+      "status": 200,
+      "final_url": "https://airhorner.com/images/touch/android-launchericon-144-144.png",
+      "bytes": 5193,
+      "fetch_ms": 490,
+      "fetch_error": null,
+      "declared_sizes": "144x144",
+      "type": "image/png",
+      "purpose": [
+        "any"
+      ],
+      "format": "png",
+      "actual_width": 144,
+      "actual_height": 144,
+      "dimensions_verified": true,
+      "fetched_ok": true
+    },
+    {
+      "src": "/images/touch/android-launchericon-192-192.png",
+      "resolved_url": "https://airhorner.com/images/touch/android-launchericon-192-192.png",
+      "status": 200,
+      "final_url": "https://airhorner.com/images/touch/android-launchericon-192-192.png",
+      "bytes": 6936,
+      "fetch_ms": 376,
+      "fetch_error": null,
+      "declared_sizes": "192x192",
+      "type": "image/png",
+      "purpose": [
+        "any"
+      ],
+      "format": "png",
+      "actual_width": 192,
+      "actual_height": 192,
+      "dimensions_verified": true,
+      "fetched_ok": true
+    },
+    {
+      "src": "/images/touch/android-launchericon-512-512.png",
+      "resolved_url": "https://airhorner.com/images/touch/android-launchericon-512-512.png",
+      "status": 200,
+      "final_url": "https://airhorner.com/images/touch/android-launchericon-512-512.png",
+      "bytes": 23848,
+      "fetch_ms": 428,
+      "fetch_error": null,
+      "declared_sizes": "512x512",
+      "type": "image/png",
+      "purpose": [
+        "any"
+      ],
+      "format": "png",
+      "actual_width": 512,
+      "actual_height": 512,
+      "dimensions_verified": true,
+      "fetched_ok": true
+    },
+    {
+      "src": "/images/touch/android-maskableicon-48-48.png",
+      "resolved_url": "https://airhorner.com/images/touch/android-maskableicon-48-48.png",
+      "status": 200,
+      "final_url": "https://airhorner.com/images/touch/android-maskableicon-48-48.png",
+      "bytes": 1061,
+      "fetch_ms": 535,
+      "fetch_error": null,
+      "declared_sizes": "48x48",
+      "type": "image/png",
+      "purpose": [
+        "maskable"
+      ],
+      "format": "png",
+      "actual_width": 48,
+      "actual_height": 48,
+      "dimensions_verified": true,
+      "fetched_ok": true
+    },
+    {
+      "src": "/images/touch/android-maskableicon-72-72.png",
+      "resolved_url": "https://airhorner.com/images/touch/android-maskableicon-72-72.png",
+      "status": 200,
+      "final_url": "https://airhorner.com/images/touch/android-maskableicon-72-72.png",
+      "bytes": 1675,
+      "fetch_ms": 597,
+      "fetch_error": null,
+      "declared_sizes": "72x72",
+      "type": "image/png",
+      "purpose": [
+        "maskable"
+      ],
+      "format": "png",
+      "actual_width": 72,
+      "actual_height": 72,
+      "dimensions_verified": true,
+      "fetched_ok": true
+    },
+    {
+      "src": "/images/touch/android-maskableicon-96-96.png",
+      "resolved_url": "https://airhorner.com/images/touch/android-maskableicon-96-96.png",
+      "status": 200,
+      "final_url": "https://airhorner.com/images/touch/android-maskableicon-96-96.png",
+      "bytes": 2609,
+      "fetch_ms": 418,
+      "fetch_error": null,
+      "declared_sizes": "96x96",
+      "type": "image/png",
+      "purpose": [
+        "maskable"
+      ],
+      "format": "png",
+      "actual_width": 96,
+      "actual_height": 96,
+      "dimensions_verified": true,
+      "fetched_ok": true
+    },
+    {
+      "src": "/images/touch/android-maskableicon-144-144.png",
+      "resolved_url": "https://airhorner.com/images/touch/android-maskableicon-144-144.png",
+      "status": 200,
+      "final_url": "https://airhorner.com/images/touch/android-maskableicon-144-144.png",
+      "bytes": 3937,
+      "fetch_ms": 566,
+      "fetch_error": null,
+      "declared_sizes": "144x144",
+      "type": "image/png",
+      "purpose": [
+        "maskable"
+      ],
+      "format": "png",
+      "actual_width": 144,
+      "actual_height": 144,
+      "dimensions_verified": true,
+      "fetched_ok": true
+    },
+    {
+      "src": "/images/touch/android-maskableicon-192-192.png",
+      "resolved_url": "https://airhorner.com/images/touch/android-maskableicon-192-192.png",
+      "status": 200,
+      "final_url": "https://airhorner.com/images/touch/android-maskableicon-192-192.png",
+      "bytes": 5535,
+      "fetch_ms": 458,
+      "fetch_error": null,
+      "declared_sizes": "192x192",
+      "type": "image/png",
+      "purpose": [
+        "maskable"
+      ],
+      "format": "png",
+      "actual_width": 192,
+      "actual_height": 192,
+      "dimensions_verified": true,
+      "fetched_ok": true
+    },
+    {
+      "src": "/images/touch/android-maskableicon-512-512.png",
+      "resolved_url": "https://airhorner.com/images/touch/android-maskableicon-512-512.png",
+      "status": 200,
+      "final_url": "https://airhorner.com/images/touch/android-maskableicon-512-512.png",
+      "bytes": 14100,
+      "fetch_ms": 511,
+      "fetch_error": null,
+      "declared_sizes": "512x512",
+      "type": "image/png",
+      "purpose": [
+        "maskable"
+      ],
+      "format": "png",
+      "actual_width": 512,
+      "actual_height": 512,
+      "dimensions_verified": true,
+      "fetched_ok": true
+    }
+  ],
+  "service_worker": {
+    "registration_found": true,
+    "registration_source": "inline HTML",
+    "script_url": "https://airhorner.com/sw.js",
+    "status": 200,
+    "final_url": "https://airhorner.com/sw.js",
+    "bytes": 1505,
+    "fetch_ms": 699,
+    "fetch_error": null,
+    "fetch_handler": true,
+    "scripts_scanned": 0,
+    "imports_checked": []
+  },
+  "findings": [
+    {
+      "class": "manifest_id_missing",
+      "severity": "info",
+      "subject": "https://airhorner.com/manifest.json",
+      "message": "Manifest has no id member (Chrome defaults the identity to start_url)"
+    }
+  ],
+  "blockers": [],
+  "counts_by_class": {
+    "page_fetch_failed": 0,
+    "not_https": 0,
+    "manifest_link_missing": 0,
+    "manifest_fetch_failed": 0,
+    "manifest_invalid_json": 0,
+    "manifest_missing_name": 0,
+    "manifest_missing_start_url": 0,
+    "start_url_out_of_scope": 0,
+    "start_url_unreachable": 0,
+    "display_not_installable": 0,
+    "icons_missing_192": 0,
+    "icons_missing_512": 0,
+    "icon_fetch_failed": 0,
+    "icon_size_mismatch": 0,
+    "maskable_icon_missing": 0,
+    "service_worker_missing": 0,
+    "service_worker_unreachable": 0,
+    "service_worker_no_fetch_handler": 0,
+    "prefer_related_applications": 0,
+    "theme_color_missing": 0,
+    "background_color_missing": 0,
+    "meta_theme_color_missing": 0,
+    "apple_touch_icon_missing": 0,
+    "manifest_content_type": 0,
+    "icon_sizes_missing": 0,
+    "icon_not_square": 0,
+    "icon_invalid_image": 0,
+    "maskable_icon_small": 0,
+    "service_worker_url_unknown": 0,
+    "icon_dimensions_unverified": 0,
+    "manifest_id_missing": 1,
+    "manifest_description_missing": 0,
+    "screenshots_missing": 0,
+    "scope_defaulted": 0
+  },
+  "score": {
+    "value": 100,
+    "max": 100,
+    "total_deducted": 0,
+    "deductions": [
+      {
+        "class": "manifest_id_missing",
+        "label": "Manifest id missing (defaults to start_url; explicit id recommended)",
+        "count": 1,
+        "per_unit": 0,
+        "cap": 0,
+        "deducted": 0
+      }
+    ]
+  },
+  "summary": {
+    "score": 100,
+    "verdict": "INSTALLABLE",
+    "blocker_findings": 0,
+    "warning_findings": 0,
+    "info_findings": 1,
+    "secure_context": true,
+    "page_status": 200,
+    "manifest_found": true,
+    "manifest_valid_json": true,
+    "manifest_status": 200,
+    "effective_display": "standalone",
+    "start_url": "https://airhorner.com/?homescreen=1",
+    "start_url_in_scope": true,
+    "start_url_status": 200,
+    "icon_count": 12,
+    "icons_fetched_ok": 12,
+    "icons_dimensions_verified": 12,
+    "provides_192": true,
+    "provides_512": true,
+    "maskable_present": true,
+    "service_worker_registered": true,
+    "service_worker_fetch_handler": true
+  },
+  "notes": [],
+  "exit_code": 0
+}

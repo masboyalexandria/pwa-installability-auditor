@@ -1,0 +1,71 @@
+PWA INSTALLABILITY AUDIT — https://example.test/index.html
+Mode: local | Origin: https://example.test | Auditor v1.0.0
+
+SCORE: 22/100
+VERDICT: NOT INSTALLABLE
+Findings: 6 blocker, 0 warning, 1 info
+
+BLOCKERS (each one alone stops Chrome offering install)
+  - [display_not_installable] Effective display "browser" (from display) is not installable — Chrome needs standalone, minimal-ui, or fullscreen
+  - [start_url_out_of_scope] start_url https://example.test/app/ is outside scope https://example.test/other/
+  - [icon_size_mismatch] Icon icon-512.png declares 512x512 but its PNG IHDR says 192x192
+  - [icons_missing_512] No fetched icon actually provides 512×512 (measured from PNG IHDR where available)
+  - [maskable_icon_missing] No fetched icon declares purpose "maskable"
+  - [service_worker_no_fetch_handler] Service-worker script contains no fetch event handler (addEventListener('fetch', ...) or onfetch)
+
+PAGE & MANIFEST
+  Page: /home/hatch/workspace/agensi-wave8/pwa-installability-auditor/examples/fixture-pwa/index.html
+  Secure context (HTTPS or localhost): yes
+  Manifest link: manifest.webmanifest
+  Manifest: https://example.test/manifest.webmanifest, valid JSON: yes
+  name: Broken PWA Fixture | short_name: BrokenPWA
+  display: browser → effective: browser
+  theme_color: #1f6feb | background_color: #ffffff
+  Icons declared: 2 | provides 192: yes | provides 512: NO | maskable: NO
+  start_url: https://example.test/app/ | scope: https://example.test/other/ | in scope: NO | loads: yes (local file)
+
+ICONS (declared vs measured)
+  - https://example.test/icon-192.png: declared 192x192, purpose any, measured 192x192 (IHDR), 981 bytes
+  - https://example.test/icon-512.png: declared 512x512, purpose any, measured 192x192 (IHDR), 976 bytes
+
+SERVICE WORKER
+  Registration found: yes (inline HTML)
+  Script: https://example.test/sw.js, 430 bytes
+  Fetch handler: NO
+
+FINDINGS
+  [BLOCKER] display is not installable (needs standalone, minimal-ui, or fullscreen) — count 1
+      https://example.test/manifest.webmanifest — Effective display "browser" (from display) is not installable — Chrome needs standalone, minimal-ui, or fullscreen
+      Fix: Set "display": "standalone" (or minimal-ui/fullscreen). "browser" and a missing display are not installable.
+  [BLOCKER] start_url is outside the manifest scope — count 1
+      https://example.test/app/ — start_url https://example.test/app/ is outside scope https://example.test/other/
+      Fix: start_url must be inside scope. Widen scope or move start_url under it.
+  [BLOCKER] Icon's actual PNG size differs from its declared sizes — count 1
+      https://example.test/icon-512.png — Icon icon-512.png declares 512x512 but its PNG IHDR says 192x192
+      Fix: Declared sizes must equal the file's real pixel size. Regenerate the icon at the declared size or correct the sizes member.
+  [BLOCKER] No icon actually provides 512×512 — count 1
+      https://example.test/manifest.webmanifest — No fetched icon actually provides 512×512 (measured from PNG IHDR where available)
+      Fix: Ship a real 512×512 PNG icon (needed for the splash screen and install UI).
+  [BLOCKER] No maskable icon (purpose includes "maskable") — count 1
+      https://example.test/manifest.webmanifest — No fetched icon declares purpose "maskable"
+      Fix: Add a 512×512 icon with "purpose": "maskable" (keep artwork inside the safe zone) so Android adaptive icons do not letterbox it.
+  [BLOCKER] Service worker has no fetch event handler — count 1
+      https://example.test/sw.js — Service-worker script contains no fetch event handler (addEventListener('fetch', ...) or onfetch)
+      Fix: Add a fetch handler (self.addEventListener('fetch', ...)) — Chrome requires one for installability.
+  [INFO] No screenshots (richer install UI unavailable) — count 1
+      https://example.test/manifest.webmanifest — Manifest has no screenshots — Chrome's richer install UI cannot show app previews
+
+SCORE BREAKDOWN (start 100, per-finding deductions capped per class)
+  -15  start_url is outside the manifest scope (1 × 15, cap 15)
+  -15  display is not installable (needs standalone, minimal-ui, or fullscreen) (1 × 15, cap 15)
+  -15  No icon actually provides 512×512 (1 × 15, cap 15)
+  -8  Icon's actual PNG size differs from its declared sizes (1 × 8, cap 24)
+  -10  No maskable icon (purpose includes "maskable") (1 × 10, cap 10)
+  -15  Service worker has no fetch event handler (1 × 15, cap 15)
+  -0  No screenshots (richer install UI unavailable) (1 × 0, cap 0)
+  Total deducted: 78 → Score 22/100
+
+NOTES
+  - Local mode: origin assumed https://example.test (pass --origin to audit a specific production origin). A missing local file is reported as the equivalent of an HTTP 404.
+
+VERDICT: NOT INSTALLABLE (exit 1). 6 blocker(s) stop Chrome offering install — fix them in the order listed above.

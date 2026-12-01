@@ -1,0 +1,203 @@
+{
+  "tool": "pwa-installability-auditor",
+  "version": "1.0.0",
+  "generated_at": "2026-12-01T22:48:44.410Z",
+  "target": {
+    "input": "https://masboyalexandria.hashnode.dev",
+    "mode": "live",
+    "origin": "https://masboyalexandria.hashnode.dev",
+    "page_url": "https://masboyalexandria.hashnode.dev/"
+  },
+  "page": {
+    "url": "https://masboyalexandria.hashnode.dev/",
+    "status": 200,
+    "final_url": "https://masboyalexandria.hashnode.dev/",
+    "bytes": 51711,
+    "fetch_ms": 1634,
+    "fetch_error": null,
+    "manifest_href": null,
+    "theme_color_meta": null,
+    "apple_touch_icon": null
+  },
+  "manifest": {
+    "url": null,
+    "status": null,
+    "final_url": null,
+    "content_type": null,
+    "bytes": 0,
+    "fetch_ms": null,
+    "fetch_error": null,
+    "valid_json": false,
+    "parse_error": null,
+    "members": null
+  },
+  "start_url_check": {
+    "raw": null,
+    "resolved": null,
+    "scope": null,
+    "scope_defaulted": false,
+    "in_scope": null,
+    "status": null,
+    "final_url": null,
+    "fetch_ms": null,
+    "fetch_error": null
+  },
+  "icons": [],
+  "service_worker": {
+    "registration_found": false,
+    "registration_source": null,
+    "script_url": null,
+    "status": null,
+    "final_url": null,
+    "bytes": 0,
+    "fetch_ms": null,
+    "fetch_error": null,
+    "fetch_handler": null,
+    "scripts_scanned": 5,
+    "imports_checked": []
+  },
+  "findings": [
+    {
+      "class": "meta_theme_color_missing",
+      "severity": "warning",
+      "subject": "https://masboyalexandria.hashnode.dev/",
+      "message": "Page has no <meta name=\"theme-color\">"
+    },
+    {
+      "class": "apple_touch_icon_missing",
+      "severity": "warning",
+      "subject": "https://masboyalexandria.hashnode.dev/",
+      "message": "Page has no <link rel=\"apple-touch-icon\">"
+    },
+    {
+      "class": "manifest_link_missing",
+      "severity": "blocker",
+      "subject": "https://masboyalexandria.hashnode.dev/",
+      "message": "Page HTML contains no <link rel=\"manifest\"> — Chrome cannot discover a manifest"
+    },
+    {
+      "class": "service_worker_missing",
+      "severity": "blocker",
+      "subject": "https://masboyalexandria.hashnode.dev/",
+      "message": "No serviceWorker.register() call found in the page HTML or its same-origin scripts"
+    }
+  ],
+  "blockers": [
+    {
+      "class": "manifest_link_missing",
+      "severity": "blocker",
+      "subject": "https://masboyalexandria.hashnode.dev/",
+      "message": "Page HTML contains no <link rel=\"manifest\"> — Chrome cannot discover a manifest"
+    },
+    {
+      "class": "service_worker_missing",
+      "severity": "blocker",
+      "subject": "https://masboyalexandria.hashnode.dev/",
+      "message": "No serviceWorker.register() call found in the page HTML or its same-origin scripts"
+    }
+  ],
+  "counts_by_class": {
+    "page_fetch_failed": 0,
+    "not_https": 0,
+    "manifest_link_missing": 1,
+    "manifest_fetch_failed": 0,
+    "manifest_invalid_json": 0,
+    "manifest_missing_name": 0,
+    "manifest_missing_start_url": 0,
+    "start_url_out_of_scope": 0,
+    "start_url_unreachable": 0,
+    "display_not_installable": 0,
+    "icons_missing_192": 0,
+    "icons_missing_512": 0,
+    "icon_fetch_failed": 0,
+    "icon_size_mismatch": 0,
+    "maskable_icon_missing": 0,
+    "service_worker_missing": 1,
+    "service_worker_unreachable": 0,
+    "service_worker_no_fetch_handler": 0,
+    "prefer_related_applications": 0,
+    "theme_color_missing": 0,
+    "background_color_missing": 0,
+    "meta_theme_color_missing": 1,
+    "apple_touch_icon_missing": 1,
+    "manifest_content_type": 0,
+    "icon_sizes_missing": 0,
+    "icon_not_square": 0,
+    "icon_invalid_image": 0,
+    "maskable_icon_small": 0,
+    "service_worker_url_unknown": 0,
+    "icon_dimensions_unverified": 0,
+    "manifest_id_missing": 0,
+    "manifest_description_missing": 0,
+    "screenshots_missing": 0,
+    "scope_defaulted": 0
+  },
+  "score": {
+    "value": 50,
+    "max": 100,
+    "total_deducted": 50,
+    "deductions": [
+      {
+        "class": "manifest_link_missing",
+        "label": "No <link rel=\"manifest\"> in the page HTML",
+        "count": 1,
+        "per_unit": 25,
+        "cap": 25,
+        "deducted": 25
+      },
+      {
+        "class": "service_worker_missing",
+        "label": "No serviceWorker.register() found in the page or its scripts",
+        "count": 1,
+        "per_unit": 20,
+        "cap": 20,
+        "deducted": 20
+      },
+      {
+        "class": "meta_theme_color_missing",
+        "label": "No <meta name=\"theme-color\"> in the page HTML",
+        "count": 1,
+        "per_unit": 2,
+        "cap": 2,
+        "deducted": 2
+      },
+      {
+        "class": "apple_touch_icon_missing",
+        "label": "No apple-touch-icon link (iOS home-screen icon)",
+        "count": 1,
+        "per_unit": 3,
+        "cap": 3,
+        "deducted": 3
+      }
+    ]
+  },
+  "summary": {
+    "score": 50,
+    "verdict": "NOT INSTALLABLE",
+    "blocker_findings": 2,
+    "warning_findings": 2,
+    "info_findings": 0,
+    "secure_context": true,
+    "page_status": 200,
+    "manifest_found": false,
+    "manifest_valid_json": false,
+    "manifest_status": null,
+    "effective_display": null,
+    "start_url": null,
+    "start_url_in_scope": null,
+    "start_url_status": null,
+    "icon_count": 0,
+    "icons_fetched_ok": 0,
+    "icons_dimensions_verified": 0,
+    "provides_192": null,
+    "provides_512": null,
+    "maskable_present": null,
+    "service_worker_registered": false,
+    "service_worker_fetch_handler": null
+  },
+  "notes": [
+    "Manifest member checks (name, display, start_url, icons) were skipped because the page links no manifest.",
+    "Service-worker registration search scanned the HTML plus the first 5 same-origin scripts (16 script tags present)."
+  ],
+  "exit_code": 1
+}

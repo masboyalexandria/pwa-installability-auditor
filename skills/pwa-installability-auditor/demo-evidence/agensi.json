@@ -1,0 +1,332 @@
+{
+  "tool": "pwa-installability-auditor",
+  "version": "1.0.0",
+  "generated_at": "2026-12-01T22:48:54.208Z",
+  "target": {
+    "input": "https://www.agensi.io",
+    "mode": "live",
+    "origin": "https://www.agensi.io",
+    "page_url": "https://www.agensi.io/"
+  },
+  "page": {
+    "url": "https://www.agensi.io/",
+    "status": 200,
+    "final_url": "https://www.agensi.io/",
+    "bytes": 285866,
+    "fetch_ms": 1740,
+    "fetch_error": null,
+    "manifest_href": "/site.webmanifest",
+    "theme_color_meta": "#0a0f1a",
+    "apple_touch_icon": "/apple-touch-icon.png"
+  },
+  "manifest": {
+    "url": "https://www.agensi.io/site.webmanifest",
+    "status": 200,
+    "final_url": "https://www.agensi.io/site.webmanifest",
+    "content_type": "application/octet-stream",
+    "bytes": 311,
+    "fetch_ms": 682,
+    "fetch_error": null,
+    "valid_json": true,
+    "parse_error": null,
+    "members": {
+      "name": "Agensi",
+      "short_name": "Agensi",
+      "id": null,
+      "start_url": null,
+      "scope": null,
+      "display": "standalone",
+      "display_override": null,
+      "theme_color": "#0a0f1a",
+      "background_color": "#0a0f1a",
+      "description": null,
+      "prefer_related_applications": null,
+      "icon_count": 2,
+      "screenshot_count": 0,
+      "effective_display": "standalone",
+      "provides_192": false,
+      "provides_512": false,
+      "maskable_present": false,
+      "maskable_best_px": null
+    }
+  },
+  "start_url_check": {
+    "raw": null,
+    "resolved": null,
+    "scope": null,
+    "scope_defaulted": false,
+    "in_scope": null,
+    "status": null,
+    "final_url": null,
+    "fetch_ms": null,
+    "fetch_error": null
+  },
+  "icons": [
+    {
+      "src": "/favicon-32x32.png",
+      "resolved_url": "https://www.agensi.io/favicon-32x32.png",
+      "status": 200,
+      "final_url": "https://www.agensi.io/favicon-32x32.png",
+      "bytes": 827,
+      "fetch_ms": 1328,
+      "fetch_error": null,
+      "declared_sizes": "32x32",
+      "type": "image/png",
+      "purpose": [
+        "any"
+      ],
+      "format": "png",
+      "actual_width": 32,
+      "actual_height": 32,
+      "dimensions_verified": true,
+      "fetched_ok": true
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "resolved_url": "https://www.agensi.io/apple-touch-icon.png",
+      "status": 200,
+      "final_url": "https://www.agensi.io/apple-touch-icon.png",
+      "bytes": 5643,
+      "fetch_ms": 1890,
+      "fetch_error": null,
+      "declared_sizes": "180x180",
+      "type": "image/png",
+      "purpose": [
+        "any"
+      ],
+      "format": "png",
+      "actual_width": 180,
+      "actual_height": 180,
+      "dimensions_verified": true,
+      "fetched_ok": true
+    }
+  ],
+  "service_worker": {
+    "registration_found": false,
+    "registration_source": null,
+    "script_url": null,
+    "status": null,
+    "final_url": null,
+    "bytes": 0,
+    "fetch_ms": null,
+    "fetch_error": null,
+    "fetch_handler": null,
+    "scripts_scanned": 1,
+    "imports_checked": []
+  },
+  "findings": [
+    {
+      "class": "manifest_id_missing",
+      "severity": "info",
+      "subject": "https://www.agensi.io/site.webmanifest",
+      "message": "Manifest has no id member (Chrome defaults the identity to start_url)"
+    },
+    {
+      "class": "manifest_description_missing",
+      "severity": "info",
+      "subject": "https://www.agensi.io/site.webmanifest",
+      "message": "Manifest has no description"
+    },
+    {
+      "class": "screenshots_missing",
+      "severity": "info",
+      "subject": "https://www.agensi.io/site.webmanifest",
+      "message": "Manifest has no screenshots — Chrome's richer install UI cannot show app previews"
+    },
+    {
+      "class": "manifest_missing_start_url",
+      "severity": "blocker",
+      "subject": "https://www.agensi.io/site.webmanifest",
+      "message": "Manifest has no start_url"
+    },
+    {
+      "class": "icons_missing_192",
+      "severity": "blocker",
+      "subject": "https://www.agensi.io/site.webmanifest",
+      "message": "No fetched icon actually provides 192×192 (measured from PNG IHDR where available)"
+    },
+    {
+      "class": "icons_missing_512",
+      "severity": "blocker",
+      "subject": "https://www.agensi.io/site.webmanifest",
+      "message": "No fetched icon actually provides 512×512 (measured from PNG IHDR where available)"
+    },
+    {
+      "class": "maskable_icon_missing",
+      "severity": "blocker",
+      "subject": "https://www.agensi.io/site.webmanifest",
+      "message": "No fetched icon declares purpose \"maskable\""
+    },
+    {
+      "class": "service_worker_missing",
+      "severity": "blocker",
+      "subject": "https://www.agensi.io/",
+      "message": "No serviceWorker.register() call found in the page HTML or its same-origin scripts"
+    }
+  ],
+  "blockers": [
+    {
+      "class": "manifest_missing_start_url",
+      "severity": "blocker",
+      "subject": "https://www.agensi.io/site.webmanifest",
+      "message": "Manifest has no start_url"
+    },
+    {
+      "class": "icons_missing_192",
+      "severity": "blocker",
+      "subject": "https://www.agensi.io/site.webmanifest",
+      "message": "No fetched icon actually provides 192×192 (measured from PNG IHDR where available)"
+    },
+    {
+      "class": "icons_missing_512",
+      "severity": "blocker",
+      "subject": "https://www.agensi.io/site.webmanifest",
+      "message": "No fetched icon actually provides 512×512 (measured from PNG IHDR where available)"
+    },
+    {
+      "class": "maskable_icon_missing",
+      "severity": "blocker",
+      "subject": "https://www.agensi.io/site.webmanifest",
+      "message": "No fetched icon declares purpose \"maskable\""
+    },
+    {
+      "class": "service_worker_missing",
+      "severity": "blocker",
+      "subject": "https://www.agensi.io/",
+      "message": "No serviceWorker.register() call found in the page HTML or its same-origin scripts"
+    }
+  ],
+  "counts_by_class": {
+    "page_fetch_failed": 0,
+    "not_https": 0,
+    "manifest_link_missing": 0,
+    "manifest_fetch_failed": 0,
+    "manifest_invalid_json": 0,
+    "manifest_missing_name": 0,
+    "manifest_missing_start_url": 1,
+    "start_url_out_of_scope": 0,
+    "start_url_unreachable": 0,
+    "display_not_installable": 0,
+    "icons_missing_192": 1,
+    "icons_missing_512": 1,
+    "icon_fetch_failed": 0,
+    "icon_size_mismatch": 0,
+    "maskable_icon_missing": 1,
+    "service_worker_missing": 1,
+    "service_worker_unreachable": 0,
+    "service_worker_no_fetch_handler": 0,
+    "prefer_related_applications": 0,
+    "theme_color_missing": 0,
+    "background_color_missing": 0,
+    "meta_theme_color_missing": 0,
+    "apple_touch_icon_missing": 0,
+    "manifest_content_type": 0,
+    "icon_sizes_missing": 0,
+    "icon_not_square": 0,
+    "icon_invalid_image": 0,
+    "maskable_icon_small": 0,
+    "service_worker_url_unknown": 0,
+    "icon_dimensions_unverified": 0,
+    "manifest_id_missing": 1,
+    "manifest_description_missing": 1,
+    "screenshots_missing": 1,
+    "scope_defaulted": 0
+  },
+  "score": {
+    "value": 25,
+    "max": 100,
+    "total_deducted": 75,
+    "deductions": [
+      {
+        "class": "manifest_missing_start_url",
+        "label": "Manifest has no start_url",
+        "count": 1,
+        "per_unit": 15,
+        "cap": 15,
+        "deducted": 15
+      },
+      {
+        "class": "icons_missing_192",
+        "label": "No icon actually provides 192×192",
+        "count": 1,
+        "per_unit": 15,
+        "cap": 15,
+        "deducted": 15
+      },
+      {
+        "class": "icons_missing_512",
+        "label": "No icon actually provides 512×512",
+        "count": 1,
+        "per_unit": 15,
+        "cap": 15,
+        "deducted": 15
+      },
+      {
+        "class": "maskable_icon_missing",
+        "label": "No maskable icon (purpose includes \"maskable\")",
+        "count": 1,
+        "per_unit": 10,
+        "cap": 10,
+        "deducted": 10
+      },
+      {
+        "class": "service_worker_missing",
+        "label": "No serviceWorker.register() found in the page or its scripts",
+        "count": 1,
+        "per_unit": 20,
+        "cap": 20,
+        "deducted": 20
+      },
+      {
+        "class": "manifest_id_missing",
+        "label": "Manifest id missing (defaults to start_url; explicit id recommended)",
+        "count": 1,
+        "per_unit": 0,
+        "cap": 0,
+        "deducted": 0
+      },
+      {
+        "class": "manifest_description_missing",
+        "label": "Manifest description missing",
+        "count": 1,
+        "per_unit": 0,
+        "cap": 0,
+        "deducted": 0
+      },
+      {
+        "class": "screenshots_missing",
+        "label": "No screenshots (richer install UI unavailable)",
+        "count": 1,
+        "per_unit": 0,
+        "cap": 0,
+        "deducted": 0
+      }
+    ]
+  },
+  "summary": {
+    "score": 25,
+    "verdict": "NOT INSTALLABLE",
+    "blocker_findings": 5,
+    "warning_findings": 0,
+    "info_findings": 3,
+    "secure_context": true,
+    "page_status": 200,
+    "manifest_found": true,
+    "manifest_valid_json": true,
+    "manifest_status": 200,
+    "effective_display": "standalone",
+    "start_url": null,
+    "start_url_in_scope": null,
+    "start_url_status": null,
+    "icon_count": 2,
+    "icons_fetched_ok": 2,
+    "icons_dimensions_verified": 2,
+    "provides_192": false,
+    "provides_512": false,
+    "maskable_present": false,
+    "service_worker_registered": false,
+    "service_worker_fetch_handler": null
+  },
+  "notes": [],
+  "exit_code": 1
+}
